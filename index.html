@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="uz-latin">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LPG Trade | Davlat Energetika Portali</title>
+<meta name="description" content="Suyultirilgan neft gazi (LPG) savdosi va taqsimoti bo'yicha rasmiy davlat portali">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-2:#13315C;
+    --sky:#0077B6;
+    --slate:#1E293B;
+    --muted:#64748B;
+    --border:#E2E8F0;
+    --bg-off:#F8FAFC;
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--slate);
+    background:#FFFFFF;
+  }
+  .font-display{font-family:'Plus Jakarta Sans',sans-serif;}
+  .text-navy{color:var(--navy);}
+  .bg-navy{background-color:var(--navy);}
+  .bg-navy2{background-color:var(--navy-2);}
+  .text-sky{color:var(--sky);}
+  .bg-sky{background-color:var(--sky);}
+  .border-hair{border-color:var(--border);}
+  .bg-offwhite{background-color:var(--bg-off);}
+  .text-muted{color:var(--muted);}
+
+  [data-i18n], [data-i18n-ph]{ }
+  html.a11y-large body{font-size:18px;}
+  html.a11y-large .stat-num{font-size:2.6rem !important;}
+
+  .lang-pill{
+    font-size:.75rem;
+    padding:.3rem .65rem;
+    border-radius:4px;
+    color:#CBD5E1;
+    border:1px solid transparent;
+    transition:background-color .15s ease, color .15s ease;
+  }
+  .lang-pill.active{
+    background:#FFFFFF;
+    color:var(--navy);
+    font-weight:600;
+  }
+  .lang-pill:not(.active):hover{
+    color:#FFFFFF;
+  }
+
+  .nav-link{
+    position:relative;
+    color:var(--slate);
+  }
+  .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-4px;
+    width:0; height:2px;
+    background:var(--sky);
+    transition:width .18s ease;
+  }
+  .nav-link:hover::after{width:100%;}
+
+  .stat-card{
+    border:1px solid var(--border);
+    background:#FFFFFF;
+    transition:border-color .15s ease;
+  }
+  .stat-card:hover{border-color:var(--sky);}
+
+  .func-card{
+    border:1px solid var(--border);
+  }
+  .func-icon-wrap{
+    width:48px;height:48px;
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    border-radius:6px;
+  }
+
+  table.data-table th{
+    font-weight:600;
+    color:var(--navy);
+    border-bottom:2px solid var(--navy);
+  }
+  table.data-table td, table.data-table th{
+    border-bottom:1px solid var(--border);
+  }
+  table.data-table tr:last-child td{border-bottom:none;}
+
+  .status-dot{
+    width:7px;height:7px;border-radius:50%;
+    display:inline-block;
+  }
+
+  .skip-link{
+    position:absolute; left:-999px; top:0;
+    background:var(--navy); color:#fff; padding:.5rem 1rem; z-index:999;
+  }
+  .skip-link:focus{left:1rem; top:1rem;}
+
+  a:focus-visible, button:focus-visible, select:focus-visible{
+    outline:2px solid var(--sky);
+    outline-offset:2px;
+  }
+
+  .line-art{stroke:var(--sky); stroke-width:1.2; fill:none; opacity:.9;}
+
+  @media print{
+    .no-print{display:none !important;}
+  }
+</style>
+</head>
+<body class="antialiased">
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- ============ TOP UTILITY BAR ============ -->
+<div class="bg-navy text-slate-200 text-xs no-print">
+  <div class="max-w-7xl mx-auto px-5 flex items-center justify-between h-9">
+    <div class="flex items-center gap-2.5 text-slate-300">
+      <svg width="16" height="16" viewBox="0 0 24 24" class="shrink-0"><path d="M12 2L2 7v3c0 5.5 3.8 10.7 10 12 6.2-1.3 10-6.5 10-12V7l-10-5z" fill="none" stroke="#9FB3C8" stroke-width="1.3"/></svg>
+      <span data-i18n="topbar.authority">O'zbekiston Respublikasi Energetika vazirligi huzuridagi davlat korxonasi</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <button id="a11yToggle" class="hidden sm:flex items-center gap-1 text-slate-300 hover:text-white transition-colors" aria-label="Toggle font size">
+        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M4 20h16M7 16l5-12 5 12M8.5 12h7" stroke="#CBD5E1" stroke-width="1.5" fill="none"/></svg>
+        <span data-i18n="topbar.fontsize">A+</span>
+      </button>
+      <div class="flex items-center gap-1" role="group" aria-label="Language switcher">
+        <button class="lang-pill" data-lang="uz-latin">O'zb</button>
+        <button class="lang-pill" data-lang="uz-cyrillic">Ўзб</button>
+        <button class="lang-pill" data-lang="ru">Рус</button>
+        <button class="lang-pill" data-lang="en">Eng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN HEADER ============ -->
+<header class="border-b border-hair sticky top-0 bg-white z-40">
+  <div class="max-w-7xl mx-auto px-5 h-20 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <svg width="42" height="42" viewBox="0 0 48 48" class="shrink-0">
+        <rect x="1" y="1" width="46" height="46" rx="4" fill="none" stroke="#0B2545" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="11" fill="none" stroke="#0077B6" stroke-width="1.6"/>
+        <path d="M24 13c3 4 5.5 7.4 5.5 11.3A5.5 5.5 0 1 1 18.5 24c0-3.4 2.5-6.9 5.5-11z" fill="#0077B6" opacity="0.14" stroke="#0077B6" stroke-width="1.3"/>
+      </svg>
+      <div class="leading-tight">
+        <div class="font-display font-extrabold text-navy tracking-tight text-[17px]" data-i18n="brand.name">LPG TRADE</div>
+        <div class="text-[11px] text-muted" data-i18n="brand.sub">Davlat energetika portali</div>
+      </div>
+    </div>
+    <nav class="hidden lg:flex items-center gap-8 text-[14px] font-medium">
+      <a href="#about" class="nav-link" data-i18n="nav.about">Biz haqimizda</a>
+      <a href="#stats" class="nav-link" data-i18n="nav.stats">Asosiy ko'rsatkichlar</a>
+      <a href="#logistics" class="nav-link" data-i18n="nav.logistics">Ta'minot va logistika</a>
+      <a href="#regions" class="nav-link" data-i18n="nav.regions">Hududiy bo'linmalar</a>
+      <a href="#regulations" class="nav-link" data-i18n="nav.regulations">Me'yoriy hujjatlar</a>
+      <a href="#contacts" class="nav-link" data-i18n="nav.contacts">Aloqa</a>
+    </nav>
+    <a href="#contacts" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy px-4 py-2.5 rounded-sm hover:bg-navy2 transition-colors">
+      <span data-i18n="header.hotline">Ishonch telefoni</span>
+      <span class="text-sky font-bold">1104</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="relative overflow-hidden bg-offwhite border-b border-hair">
+  <svg class="absolute right-0 top-0 h-full w-1/2 opacity-60 hidden md:block" viewBox="0 0 600 500" preserveAspectRatio="xMaxYMid slice">
+    <line x1="0" y1="80" x2="600" y2="80" class="line-art"/>
+    <line x1="0" y1="180" x2="600" y2="180" class="line-art"/>
+    <line x1="0" y1="280" x2="600" y2="280" class="line-art"/>
+    <line x1="0" y1="380" x2="600" y2="380" class="line-art"/>
+    <circle cx="460" cy="180" r="70" class="line-art"/>
+    <circle cx="460" cy="180" r="45" class="line-art"/>
+    <rect x="380" y="300" width="60" height="110" class="line-art"/>
+    <rect x="460" y="320" width="60" height="90" class="line-art"/>
+    <rect x="540" y="340" width="40" height="70" class="line-art"/>
+    <path d="M460 110 L460 60 M445 70 L475 70" class="line-art"/>
+  </svg>
+  <div class="max-w-7xl mx-auto px-5 py-20 md:py-28 relative">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2 text-xs font-semibold text-sky border border-sky/30 bg-sky/5 px-3 py-1.5 rounded-sm mb-6">
+        <span class="status-dot bg-sky"></span>
+        <span data-i18n="hero.badge">Rasmiy davlat tizimi</span>
+      </div>
+      <h1 class="font-display text-[2.1rem] md:text-[2.9rem] leading-[1.15] font-extrabold text-navy mb-6" data-i18n="hero.title">
+        Suyultirilgan neft gazi savdosining shaffof va uzluksiz tizimi
+      </h1>
+      <p class="text-[16px] text-muted leading-relaxed mb-10 max-w-xl" data-i18n="hero.subtitle">
+        Davlat nazorati, GOST sifat standartlariga muvofiqlik va taqsimot infratuzilmasi orqali aholi va iqtisodiyotni ishonchli gaz resurslari bilan ta'minlash.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#stats" class="inline-flex items-center gap-2 bg-navy text-white font-semibold text-sm px-6 py-3.5 rounded-sm hover:bg-navy2 transition-colors" data-i18n="hero.cta1">
+          Asosiy statistika
+        </a>
+        <a href="#regulations" class="inline-flex items-center gap-2 border border-navy text-navy font-semibold text-sm px-6 py-3.5 rounded-sm hover:bg-navy hover:text-white transition-colors" data-i18n="hero.cta2">
+          Me'yoriy hujjatlar
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KEY STATISTICAL INDICATORS ============ -->
+<section id="stats" class="py-20 border-b border-hair">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="flex items-end justify-between mb-12 flex-wrap gap-4">
+      <div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-navy" data-i18n="stats.title">Asosiy ko'rsatkichlar</h2>
+        <p class="text-muted mt-2 text-sm" data-i18n="stats.subtitle">2026-yil holatiga ko'ra yangilangan rasmiy ma'lumotlar</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <div class="stat-card p-7 rounded-sm">
+        <div class="stat-num font-display text-3xl md:text-4xl font-extrabold text-navy mb-2">612<span class="text-sky text-xl align-top"> 400</span></div>
+        <div class="text-sm text-muted" data-i18n="stats.volume">Yillik LPG yetkazib berish hajmi, tonna</div>
+      </div>
+      <div class="stat-card p-7 rounded-sm">
+        <div class="stat-num font-display text-3xl md:text-4xl font-extrabold text-navy mb-2">1 284</div>
+        <div class="text-sm text-muted" data-i18n="stats.stations">Gaz to'ldirish shoxobchalari (GNS) soni</div>
+      </div>
+      <div class="stat-card p-7 rounded-sm">
+        <div class="stat-num font-display text-3xl md:text-4xl font-extrabold text-navy mb-2">14</div>
+        <div class="text-sm text-muted" data-i18n="stats.regions">Qamrab olingan hududlar soni</div>
+      </div>
+      <div class="stat-card p-7 rounded-sm">
+        <div class="stat-num font-display text-3xl md:text-4xl font-extrabold text-sky mb-2">100%</div>
+        <div class="text-sm text-muted" data-i18n="stats.quality">Sifat standartlariga muvofiqlik</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / CORE FUNCTIONS ============ -->
+<section id="about" class="bg-offwhite border-b border-hair py-20">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-2xl mb-14">
+      <h2 class="font-display text-2xl md:text-3xl font-bold text-navy mb-4" data-i18n="func.title">Asosiy faoliyat yo'nalishlari</h2>
+      <p class="text-muted text-[15px] leading-relaxed" data-i18n="func.subtitle">Korxona suyultirilgan neft gazining ishlab chiqarishdan iste'molchigacha bo'lgan to'liq zanjirini davlat nazorati ostida ta'minlaydi.</p>
+    </div>
+    <div id="logistics" class="grid md:grid-cols-3 gap-6">
+      <div class="func-card bg-white p-8 rounded-sm">
+        <div class="func-icon-wrap mb-6">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18" stroke="#0077B6" stroke-width="1.6" fill="none"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-navy text-lg mb-3" data-i18n="func.card1.title">Ulgurji va birja savdosi</h3>
+        <p class="text-sm text-muted leading-relaxed" data-i18n="func.card1.desc">Tovar-xom ashyo birjasi orqali shaffof taqsimot va raqobatbardosh narx shakllantirish mexanizmlari.</p>
+      </div>
+      <div class="func-card bg-white p-8 rounded-sm">
+        <div class="func-icon-wrap mb-6">
+          <svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="9" width="12" height="9" stroke="#0077B6" stroke-width="1.6" fill="none"/><path d="M15 12h4l2 3v3h-6v-6z" stroke="#0077B6" stroke-width="1.6" fill="none"/><circle cx="7" cy="19" r="1.4" stroke="#0077B6" stroke-width="1.3" fill="none"/><circle cx="18" cy="19" r="1.4" stroke="#0077B6" stroke-width="1.3" fill="none"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-navy text-lg mb-3" data-i18n="func.card2.title">Saqlash va logistika infratuzilmasi</h3>
+        <p class="text-sm text-muted leading-relaxed" data-i18n="func.card2.desc">Zamonaviy gaz to'ldirish shoxobchalari (GNS) va ixtisoslashtirilgan transport parki orqali uzluksiz yetkazib berish.</p>
+      </div>
+      <div class="func-card bg-white p-8 rounded-sm">
+        <div class="func-icon-wrap mb-6">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 8.5-7 9-4-.5-7-4-7-9V6l7-3z" stroke="#0077B6" stroke-width="1.6" fill="none"/><path d="M9 12l2 2 4-4" stroke="#0077B6" stroke-width="1.6" fill="none"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-navy text-lg mb-3" data-i18n="func.card3.title">Xavfsizlik va sifat nazorati</h3>
+        <p class="text-sm text-muted leading-relaxed" data-i18n="func.card3.desc">Davlat standartlariga qat'iy rioya qilish va ballon xavfsizligini texnik ko'rikdan o'tkazish tizimi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGIONAL DISTRIBUTION TABLE ============ -->
+<section id="regions" class="py-20 border-b border-hair">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+      <div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-navy mb-3" data-i18n="regions.title">Hududiy taqsimot va kvotalar</h2>
+        <p class="text-muted text-sm max-w-xl" data-i18n="regions.subtitle">Viloyat kesimida oylik taqsimot kvotalari va hududiy filiallar bo'yicha rasmiy ma'lumotlar</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="regionFilter" class="text-sm text-muted" data-i18n="regions.filter_label">Hudud bo'yicha filtrlash:</label>
+        <select id="regionFilter" class="border border-hair text-sm px-3 py-2 rounded-sm text-navy font-medium bg-white">
+          <option value="all" data-i18n="regions.filter_all">Barcha hududlar</option>
+        </select>
+      </div>
+    </div>
+    <div class="overflow-x-auto border border-hair rounded-sm">
+      <table class="data-table w-full text-sm" id="regionsTable">
+        <thead>
+          <tr class="bg-offwhite text-left">
+            <th class="py-3.5 px-5" data-i18n="regions.th.region">Hudud</th>
+            <th class="py-3.5 px-5" data-i18n="regions.th.quota">Oylik kvota, tonna</th>
+            <th class="py-3.5 px-5" data-i18n="regions.th.stations">GNS soni</th>
+            <th class="py-3.5 px-5" data-i18n="regions.th.branch">Filial aloqa raqami</th>
+            <th class="py-3.5 px-5" data-i18n="regions.th.status">Holati</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NORMATIVE / REGULATORY FRAMEWORK ============ -->
+<section id="regulations" class="bg-offwhite border-b border-hair py-20">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-navy mb-10" data-i18n="reg.title">Me'yoriy-huquqiy baza</h2>
+    <div class="bg-white border border-hair rounded-sm divide-y divide-[#E2E8F0]" id="regList"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contacts" class="bg-navy text-slate-200">
+  <div class="max-w-7xl mx-auto px-5 py-16 grid md:grid-cols-4 gap-10">
+    <div>
+      <div class="font-display font-extrabold text-white text-lg mb-3" data-i18n="brand.name">LPG TRADE</div>
+      <p class="text-sm text-slate-400 leading-relaxed" data-i18n="footer.about">O'zbekiston Respublikasi Energetika vazirligi tizimidagi suyultirilgan gaz savdosi va taqsimoti bo'yicha davlat korxonasi.</p>
+    </div>
+    <div>
+      <div class="text-sm font-semibold text-white mb-4" data-i18n="footer.hotline_title">Ishonch telefoni</div>
+      <div class="text-2xl font-display font-bold text-sky mb-1">1104</div>
+      <div class="text-sm text-slate-400">+998 71 202-11-04</div>
+      <div class="text-sm text-slate-400 mt-1" data-i18n="footer.hours">24/7 — kechayu kunduz</div>
+    </div>
+    <div>
+      <div class="text-sm font-semibold text-white mb-4" data-i18n="footer.address_title">Manzil</div>
+      <p class="text-sm text-slate-400 leading-relaxed" data-i18n="footer.address">Toshkent shahri, Muqimiy ko'chasi, 98-uy</p>
+      <div class="text-sm text-slate-400 mt-2">info@lpgtrade.uz</div>
+    </div>
+    <div>
+      <div class="text-sm font-semibold text-white mb-4" data-i18n="footer.hours_title">Ish vaqti</div>
+      <p class="text-sm text-slate-400 leading-relaxed" data-i18n="footer.workhours">Dushanba — Juma: 09:00 — 18:00<br>Tushlik: 13:00 — 14:00<br>Shanba, Yakshanba: dam olish kuni</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 py-5 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span data-i18n="footer.copyright">© 2026 "LPG Trade" DK. Barcha huquqlar himoyalangan.</span>
+      <span data-i18n="footer.tagline">O'zbekiston Respublikasi rasmiy davlat portali</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===================== TRANSLATIONS ===================== */
+const translations = {
+"uz-latin": {
+  "topbar.authority":"O'zbekiston Respublikasi Energetika vazirligi huzuridagi davlat korxonasi",
+  "topbar.fontsize":"A+",
+  "brand.name":"LPG TRADE",
+  "brand.sub":"Davlat energetika portali",
+  "nav.about":"Biz haqimizda",
+  "nav.stats":"Asosiy ko'rsatkichlar",
+  "nav.logistics":"Ta'minot va logistika",
+  "nav.regions":"Hududiy bo'linmalar",
+  "nav.regulations":"Me'yoriy hujjatlar",
+  "nav.contacts":"Aloqa",
+  "header.hotline":"Ishonch telefoni",
+  "hero.badge":"Rasmiy davlat tizimi",
+  "hero.title":"Suyultirilgan neft gazi savdosining shaffof va uzluksiz tizimi",
+  "hero.subtitle":"Davlat nazorati, GOST sifat standartlariga muvofiqlik va taqsimot infratuzilmasi orqali aholi va iqtisodiyotni ishonchli gaz resurslari bilan ta'minlash.",
+  "hero.cta1":"Asosiy statistika",
+  "hero.cta2":"Me'yoriy hujjatlar",
+  "stats.title":"Asosiy ko'rsatkichlar",
+  "stats.subtitle":"2026-yil holatiga ko'ra yangilangan rasmiy ma'lumotlar",
+  "stats.volume":"Yillik LPG yetkazib berish hajmi, tonna",
+  "stats.stations":"Gaz to'ldirish shoxobchalari (GNS) soni",
+  "stats.regions":"Qamrab olingan hududlar soni",
+  "stats.quality":"Sifat standartlariga muvofiqlik",
+  "func.title":"Asosiy faoliyat yo'nalishlari",
+  "func.subtitle":"Korxona suyultirilgan neft gazining ishlab chiqarishdan iste'molchigacha bo'lgan to'liq zanjirini davlat nazorati ostida ta'minlaydi.",
+  "func.card1.title":"Ulgurji va birja savdosi",
+  "func.card1.desc":"Tovar-xom ashyo birjasi orqali shaffof taqsimot va raqobatbardosh narx shakllantirish mexanizmlari.",
+  "func.card2.title":"Saqlash va logistika infratuzilmasi",
+  "func.card2.desc":"Zamonaviy gaz to'ldirish shoxobchalari (GNS) va ixtisoslashtirilgan transport parki orqali uzluksiz yetkazib berish.",
+  "func.card3.title":"Xavfsizlik va sifat nazorati",
+  "func.card3.desc":"Davlat standartlariga qat'iy rioya qilish va ballon xavfsizligini texnik ko'rikdan o'tkazish tizimi.",
+  "regions.title":"Hududiy taqsimot va kvotalar",
+  "regions.subtitle":"Viloyat kesimida oylik taqsimot kvotalari va hududiy filiallar bo'yicha rasmiy ma'lumotlar",
+  "regions.filter_label":"Hudud bo'yicha filtrlash:",
+  "regions.filter_all":"Barcha hududlar",
+  "regions.th.region":"Hudud",
+  "regions.th.quota":"Oylik kvota, tonna",
+  "regions.th.stations":"GNS soni",
+  "regions.th.branch":"Filial aloqa raqami",
+  "regions.th.status":"Holati",
+  "status.active":"Faol",
+  "reg.title":"Me'yoriy-huquqiy baza",
+  "footer.about":"O'zbekiston Respublikasi Energetika vazirligi tizimidagi suyultirilgan gaz savdosi va taqsimoti bo'yicha davlat korxonasi.",
+  "footer.hotline_title":"Ishonch telefoni",
+  "footer.hours":"24/7 — kechayu kunduz",
+  "footer.address_title":"Manzil",
+  "footer.address":"Toshkent shahri, Muqimiy ko'chasi, 98-uy",
+  "footer.hours_title":"Ish vaqti",
+  "footer.workhours":"Dushanba — Juma: 09:00 — 18:00<br>Tushlik: 13:00 — 14:00<br>Shanba, Yakshanba: dam olish kuni",
+  "footer.copyright":"© 2026 \"LPG Trade\" DK. Barcha huquqlar himoyalangan.",
+  "footer.tagline":"O'zbekiston Respublikasi rasmiy davlat portali",
+  "doc.status.active":"Amalda",
+  "regions.names":{"tashkent":"Toshkent shahri","tashkent_v":"Toshkent viloyati","samarkand":"Samarqand viloyati","bukhara":"Buxoro viloyati","fergana":"Farg'ona vodiysi","khorezm":"Xorazm viloyati","karakalpakstan":"Qoraqalpog'iston Respublikasi","surkhandarya":"Surxondaryo viloyati"}
+},
+"uz-cyrillic": {
+  "topbar.authority":"Ўзбекистон Республикаси Энергетика вазирлиги ҳузуридаги давлат корхонаси",
+  "topbar.fontsize":"А+",
+  "brand.name":"ЛПГ ТРЕЙД",
+  "brand.sub":"Давлат энергетика портали",
+  "nav.about":"Биз ҳақимизда",
+  "nav.stats":"Асосий кўрсаткичлар",
+  "nav.logistics":"Таъминот ва логистика",
+  "nav.regions":"Ҳудудий бўлинмалар",
+  "nav.regulations":"Мeъёрий ҳужжатлар",
+  "nav.contacts":"Алоқа",
+  "header.hotline":"Ишонч телефони",
+  "hero.badge":"Расмий давлат тизими",
+  "hero.title":"Суюлтирилган нефт гази савдосининг шаффоф ва узлуксиз тизими",
+  "hero.subtitle":"Давлат назорати, ГОСТ сифат стандартларига мувофиқлик ва тақсимот инфратузилмаси орқали аҳоли ва иқтисодиётни ишончли газ ресурслари билан таъминлаш.",
+  "hero.cta1":"Асосий статистика",
+  "hero.cta2":"Мeъёрий ҳужжатлар",
+  "stats.title":"Асосий кўрсаткичлар",
+  "stats.subtitle":"2026 йил ҳолатига кўра янгиланган расмий маълумотлар",
+  "stats.volume":"Йиллик ЛПГ етказиб бериш ҳажми, тонна",
+  "stats.stations":"Газ тўлдириш шохобчалари (ГНС) сони",
+  "stats.regions":"Қамраб олинган ҳудудлар сони",
+  "stats.quality":"Сифат стандартларига мувофиқлик",
+  "func.title":"Асосий фаолият йўналишлари",
+  "func.subtitle":"Корхона суюлтирилган нефт газининг ишлаб чиқаришдан истеъмолчигача бўлган тўлиқ занжирини давлат назорати остида таъминлайди.",
+  "func.card1.title":"Улгуржи ва биржа савдоси",
+  "func.card1.desc":"Товар-хом ашё биржаси орқали шаффоф тақсимот ва рақобатбардош нарх шакллантириш механизмлари.",
+  "func.card2.title":"Сақлаш ва логистика инфратузилмаси",
+  "func.card2.desc":"Замонавий газ тўлдириш шохобчалари (ГНС) ва ихтисослаштирилган транспорт парки орқали узлуксиз етказиб бериш.",
+  "func.card3.title":"Хавфсизлик ва сифат назорати",
+  "func.card3.desc":"Давлат стандартларига қатъий риоя қилиш ва баллон хавфсизлигини техник кўрикдан ўтказиш тизими.",
+  "regions.title":"Ҳудудий тақсимот ва квоталар",
+  "regions.subtitle":"Вилоят кесимида ойлик тақсимот квоталари ва ҳудудий филиаллар бўйича расмий маълумотлар",
+  "regions.filter_label":"Ҳудуд бўйича филтрлаш:",
+  "regions.filter_all":"Барча ҳудудлар",
+  "regions.th.region":"Ҳудуд",
+  "regions.th.quota":"Ойлик квота, тонна",
+  "regions.th.stations":"ГНС сони",
+  "regions.th.branch":"Филиал алоқа рақами",
+  "regions.th.status":"Ҳолати",
+  "status.active":"Фаол",
+  "reg.title":"Мeъёрий-ҳуқуқий база",
+  "footer.about":"Ўзбекистон Республикаси Энергетика вазирлиги тизимидаги суюлтирилган газ савдоси ва тақсимоти бўйича давлат корхонаси.",
+  "footer.hotline_title":"Ишонч телефони",
+  "footer.hours":"24/7 — кечаю кундуз",
+  "footer.address_title":"Манзил",
+  "footer.address":"Тошкент шаҳри, Муқимий кўчаси, 98-уй",
+  "footer.hours_title":"Иш вақти",
+  "footer.workhours":"Душанба — Жума: 09:00 — 18:00<br>Тушлик: 13:00 — 14:00<br>Шанба, Якшанба: дам олиш куни",
+  "footer.copyright":"© 2026 «ЛПГ Трейд» ДК. Барча ҳуқуқлар ҳимояланган.",
+  "footer.tagline":"Ўзбекистон Республикаси расмий давлат портали",
+  "doc.status.active":"Амалда",
+  "regions.names":{"tashkent":"Тошкент шаҳри","tashkent_v":"Тошкент вилояти","samarkand":"Самарқанд вилояти","bukhara":"Бухоро вилояти","fergana":"Фарғона водийси","khorezm":"Хоразм вилояти","karakalpakstan":"Қорақалпоғистон Республикаси","surkhandarya":"Сурхондарё вилояти"}
+},
+"ru": {
+  "topbar.authority":"Государственное предприятие при Министерстве энергетики Республики Узбекистан",
+  "topbar.fontsize":"А+",
+  "brand.name":"ЛПГ ТРЕЙД",
+  "brand.sub":"Государственный энергетический портал",
+  "nav.about":"О нас",
+  "nav.stats":"Ключевые показатели",
+  "nav.logistics":"Снабжение и логистика",
+  "nav.regions":"Региональные подразделения",
+  "nav.regulations":"Нормативные документы",
+  "nav.contacts":"Контакты",
+  "header.hotline":"Горячая линия",
+  "hero.badge":"Официальная государственная система",
+  "hero.title":"Прозрачная и бесперебойная система торговли сжиженным нефтяным газом",
+  "hero.subtitle":"Обеспечение населения и экономики надёжными газовыми ресурсами посредством государственного контроля, соответствия стандартам качества ГОСТ и развитой инфраструктуры распределения.",
+  "hero.cta1":"Ключевая статистика",
+  "hero.cta2":"Нормативные документы",
+  "stats.title":"Ключевые показатели",
+  "stats.subtitle":"Официальные данные, обновлённые по состоянию на 2026 год",
+  "stats.volume":"Годовой объём поставок СНГ, тонн",
+  "stats.stations":"Количество газонаполнительных станций (ГНС)",
+  "stats.regions":"Количество охваченных регионов",
+  "stats.quality":"Соответствие стандартам качества",
+  "func.title":"Основные направления деятельности",
+  "func.subtitle":"Предприятие обеспечивает полную цепочку поставок сжиженного нефтяного газа от производства до потребителя под государственным контролем.",
+  "func.card1.title":"Оптовая и биржевая торговля",
+  "func.card1.desc":"Прозрачное распределение и формирование конкурентных цен через товарно-сырьевую биржу.",
+  "func.card2.title":"Инфраструктура хранения и логистики",
+  "func.card2.desc":"Бесперебойная доставка через современные газонаполнительные станции (ГНС) и специализированный транспортный парк.",
+  "func.card3.title":"Контроль безопасности и качества",
+  "func.card3.desc":"Строгое соблюдение государственных стандартов и система технического освидетельствования баллонов.",
+  "regions.title":"Региональное распределение и квоты",
+  "regions.subtitle":"Официальные данные по месячным квотам распределения и региональным филиалам в разрезе областей",
+  "regions.filter_label":"Фильтр по региону:",
+  "regions.filter_all":"Все регионы",
+  "regions.th.region":"Регион",
+  "regions.th.quota":"Месячная квота, тонн",
+  "regions.th.stations":"Кол-во ГНС",
+  "regions.th.branch":"Контактный номер филиала",
+  "regions.th.status":"Статус",
+  "status.active":"Активен",
+  "reg.title":"Нормативно-правовая база",
+  "footer.about":"Государственное предприятие по торговле и распределению сжиженного газа в системе Министерства энергетики Республики Узбекистан.",
+  "footer.hotline_title":"Горячая линия",
+  "footer.hours":"Круглосуточно, 24/7",
+  "footer.address_title":"Адрес",
+  "footer.address":"г. Ташкент, улица Мукими, дом 98",
+  "footer.hours_title":"Режим работы",
+  "footer.workhours":"Понедельник — пятница: 09:00 — 18:00<br>Обед: 13:00 — 14:00<br>Суббота, воскресенье: выходной",
+  "footer.copyright":"© 2026 ГП «ЛПГ Трейд». Все права защищены.",
+  "footer.tagline":"Официальный государственный портал Республики Узбекистан",
+  "doc.status.active":"Действует",
+  "regions.names":{"tashkent":"город Ташкент","tashkent_v":"Ташкентская область","samarkand":"Самаркандская область","bukhara":"Бухарская область","fergana":"Ферганская долина","khorezm":"Хорезмская область","karakalpakstan":"Республика Каракалпакстан","surkhandarya":"Сурхандарьинская область"}
+},
+"en": {
+  "topbar.authority":"State enterprise under the Ministry of Energy of the Republic of Uzbekistan",
+  "topbar.fontsize":"A+",
+  "brand.name":"LPG TRADE",
+  "brand.sub":"Ministry Energy Portal",
+  "nav.about":"About",
+  "nav.stats":"Key Indicators",
+  "nav.logistics":"Supply & Logistics",
+  "nav.regions":"Regional Divisions",
+  "nav.regulations":"Regulations",
+  "nav.contacts":"Contacts",
+  "header.hotline":"Hotline",
+  "hero.badge":"Official State System",
+  "hero.title":"A transparent, uninterrupted system for liquefied petroleum gas trade",
+  "hero.subtitle":"Supplying the population and economy with reliable gas resources through state oversight, compliance with GOST quality standards, and distribution infrastructure.",
+  "hero.cta1":"Key Statistics",
+  "hero.cta2":"Regulatory Documents",
+  "stats.title":"Key Statistical Indicators",
+  "stats.subtitle":"Official data, updated as of 2026",
+  "stats.volume":"Annual LPG supply volume, tons",
+  "stats.stations":"Number of gas filling stations (GNS)",
+  "stats.regions":"Regions covered",
+  "stats.quality":"Quality standards compliance",
+  "func.title":"Core Functions & Trade Operations",
+  "func.subtitle":"The enterprise ensures the full LPG supply chain from production to end consumer under state oversight.",
+  "func.card1.title":"Wholesale & Exchange Trade",
+  "func.card1.desc":"Transparent allocation and competitive price formation through the commodity exchange.",
+  "func.card2.title":"Storage & Logistics Infrastructure",
+  "func.card2.desc":"Uninterrupted delivery through modern gas filling stations (GNS) and a specialized transport fleet.",
+  "func.card3.title":"Safety & Quality Control",
+  "func.card3.desc":"Strict adherence to state standards and a cylinder safety inspection system.",
+  "regions.title":"Regional Distribution & Quotas",
+  "regions.subtitle":"Official data on monthly distribution quotas and regional branches by province",
+  "regions.filter_label":"Filter by region:",
+  "regions.filter_all":"All regions",
+  "regions.th.region":"Region",
+  "regions.th.quota":"Monthly quota, tons",
+  "regions.th.stations":"GNS count",
+  "regions.th.branch":"Branch contact number",
+  "regions.th.status":"Status",
+  "status.active":"Active",
+  "reg.title":"Regulatory Framework",
+  "footer.about":"State enterprise for LPG trade and distribution within the system of the Ministry of Energy of the Republic of Uzbekistan.",
+  "footer.hotline_title":"Hotline",
+  "footer.hours":"24/7 — around the clock",
+  "footer.address_title":"Address",
+  "footer.address":"98 Muqimiy Street, Tashkent city",
+  "footer.hours_title":"Working Hours",
+  "footer.workhours":"Monday — Friday: 09:00 — 18:00<br>Lunch break: 13:00 — 14:00<br>Saturday, Sunday: day off",
+  "footer.copyright":"© 2026 LPG Trade State Enterprise. All rights reserved.",
+  "footer.tagline":"Official state portal of the Republic of Uzbekistan",
+  "doc.status.active":"Active",
+  "regions.names":{"tashkent":"Tashkent city","tashkent_v":"Tashkent region","samarkand":"Samarkand region","bukhara":"Bukhara region","fergana":"Fergana Valley","khorezm":"Khorezm region","karakalpakstan":"Republic of Karakalpakstan","surkhandarya":"Surkhandarya region"}
+}
+};
+
+/* ===================== DATA: REGIONS ===================== */
+const regionsData = [
+  {key:"tashkent", quota:"18 400", stations:142, phone:"+998 71 202-11-04"},
+  {key:"tashkent_v", quota:"22 150", stations:168, phone:"+998 70 612-45-10"},
+  {key:"samarkand", quota:"15 900", stations:121, phone:"+998 66 233-18-27"},
+  {key:"bukhara", quota:"11 300", stations:94, phone:"+998 65 221-30-05"},
+  {key:"fergana", quota:"26 700", stations:203, phone:"+998 73 244-17-60"},
+  {key:"khorezm", quota:"9 850", stations:76, phone:"+998 62 224-11-09"},
+  {key:"karakalpakstan", quota:"13 200", stations:88, phone:"+998 61 222-40-15"},
+  {key:"surkhandarya", quota:"12 450", stations:81, phone:"+998 76 225-60-33"}
+];
+
+/* ===================== DATA: REGULATORY DOCUMENTS ===================== */
+const regDocs = {
+  "uz-latin":[
+    {num:"PQ-4388", date:"09.07.2019", title:"\"Hududgaztaʼminot\" AJ faoliyatini tashkil etish to'g'risida"},
+    {num:"PF-60", date:"28.01.2022", title:"Energetika sohasini isloh qilish chora-tadbirlari to'g'risida"},
+    {num:"№ 218", date:"14.04.2021", title:"Suyultirilgan gaz ballonlarini texnik ko'rikdan o'tkazish tartibi"},
+    {num:"GOST 20448-90", date:"01.01.1991", title:"Suyultirilgan uglevodorod gazlari. Texnik shartlar"},
+    {num:"№ 745", date:"03.11.2023", title:"LPG ni ulgurji sotish bo'yicha birja savdosi reglamenti"}
+  ],
+  "uz-cyrillic":[
+    {num:"ПҚ-4388", date:"09.07.2019", title:"«Ҳудудгазтаъминот» АЖ фаолиятини ташкил этиш тўғрисида"},
+    {num:"ПФ-60", date:"28.01.2022", title:"Энергетика соҳасини ислоҳ қилиш чора-тадбирлари тўғрисида"},
+    {num:"№ 218", date:"14.04.2021", title:"Суюлтирилган газ баллонларини техник кўрикдан ўтказиш тартиби"},
+    {num:"ГОСТ 20448-90", date:"01.01.1991", title:"Суюлтирилган углеводород газлари. Техник шартлар"},
+    {num:"№ 745", date:"03.11.2023", title:"ЛПГ ни улгуржи сотиш бўйича биржа савдоси регламенти"}
+  ],
+  "ru":[
+    {num:"ПП-4388", date:"09.07.2019", title:"Об организации деятельности АО «Худудгазтаъминот»"},
+    {num:"УП-60", date:"28.01.2022", title:"О мерах по реформированию энергетической отрасли"},
+    {num:"№ 218", date:"14.04.2021", title:"Порядок технического освидетельствования баллонов сжиженного газа"},
+    {num:"ГОСТ 20448-90", date:"01.01.1991", title:"Газы углеводородные сжиженные. Технические условия"},
+    {num:"№ 745", date:"03.11.2023", title:"Регламент биржевой торговли по оптовой продаже СНГ"}
+  ],
+  "en":[
+    {num:"PP-4388", date:"09.07.2019", title:"On the organization of activities of JSC \"Hududgaztaminot\""},
+    {num:"UP-60", date:"28.01.2022", title:"On measures to reform the energy sector"},
+    {num:"No. 218", date:"14.04.2021", title:"Procedure for technical inspection of liquefied gas cylinders"},
+    {num:"GOST 20448-90", date:"01.01.1991", title:"Liquefied hydrocarbon gases. Technical specifications"},
+    {num:"No. 745", date:"03.11.2023", title:"Regulation on exchange trading for wholesale LPG sales"}
+  ]
+};
+
+/* ===================== APPLY LANGUAGE ===================== */
+let currentLang = localStorage.getItem('lpg_lang') || 'uz-latin';
+
+function applyTranslations(lang){
+  const dict = translations[lang];
+  if(!dict) return;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    const val = dict[key];
+    if(typeof val === 'string'){
+      el.innerHTML = val;
+    }
+  });
+  document.querySelectorAll('.lang-pill').forEach(btn=>{
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
+  document.documentElement.setAttribute('lang', lang === 'ru' ? 'ru' : lang === 'en' ? 'en' : 'uz');
+  renderRegionsTable(lang);
+  renderRegionFilter(lang);
+  renderRegDocs(lang);
+  currentLang = lang;
+  localStorage.setItem('lpg_lang', lang);
+}
+
+function renderRegionFilter(lang){
+  const dict = translations[lang];
+  const sel = document.getElementById('regionFilter');
+  const prevVal = sel.value || 'all';
+  sel.innerHTML = '';
+  const optAll = document.createElement('option');
+  optAll.value = 'all';
+  optAll.textContent = dict['regions.filter_all'];
+  sel.appendChild(optAll);
+  regionsData.forEach(r=>{
+    const opt = document.createElement('option');
+    opt.value = r.key;
+    opt.textContent = dict['regions.names'][r.key];
+    sel.appendChild(opt);
+  });
+  sel.value = [...sel.options].some(o=>o.value===prevVal) ? prevVal : 'all';
+}
+
+function renderRegionsTable(lang){
+  const dict = translations[lang];
+  const tbody = document.querySelector('#regionsTable tbody');
+  const filterVal = document.getElementById('regionFilter') ? document.getElementById('regionFilter').value : 'all';
+  tbody.innerHTML = '';
+  regionsData
+    .filter(r => filterVal === 'all' || r.key === filterVal)
+    .forEach(r=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="py-3.5 px-5 font-medium text-navy">${dict['regions.names'][r.key]}</td>
+        <td class="py-3.5 px-5">${r.quota}</td>
+        <td class="py-3.5 px-5">${r.stations}</td>
+        <td class="py-3.5 px-5 text-muted">${r.phone}</td>
+        <td class="py-3.5 px-5">
+          <span class="inline-flex items-center gap-1.5 text-[13px] font-medium" style="color:#15803D;">
+            <span class="status-dot" style="background:#22C55E;"></span>${dict['status.active']}
+          </span>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+}
+
+function renderRegDocs(lang){
+  const dict = translations[lang];
+  const docs = regDocs[lang] || regDocs['en'];
+  const container = document.getElementById('regList');
+  container.innerHTML = '';
+  docs.forEach(d=>{
+    const row = document.createElement('div');
+    row.className = 'flex flex-col md:flex-row md:items-center gap-2 md:gap-6 px-6 py-5';
+    row.innerHTML = `
+      <div class="md:w-32 shrink-0 font-display font-bold text-navy text-sm">${d.num}</div>
+      <div class="md:w-28 shrink-0 text-sm text-muted">${d.date}</div>
+      <div class="flex-1 text-sm text-slate-700">${d.title}</div>
+      <div class="shrink-0">
+        <span class="inline-flex items-center gap-1.5 text-[13px] font-medium" style="color:#15803D;">
+          <span class="status-dot" style="background:#22C55E;"></span>${dict['doc.status.active']}
+        </span>
+      </div>`;
+    container.appendChild(row);
+  });
+}
+
+/* ===================== EVENT WIRING ===================== */
+document.querySelectorAll('.lang-pill').forEach(btn=>{
+  btn.addEventListener('click', ()=> applyTranslations(btn.getAttribute('data-lang')));
+});
+
+document.getElementById('regionFilter').addEventListener('change', ()=>{
+  renderRegionsTable(currentLang);
+});
+
+const a11yBtn = document.getElementById('a11yToggle');
+let largeFont = localStorage.getItem('lpg_a11y') === '1';
+function applyA11y(){
+  document.documentElement.classList.toggle('a11y-large', largeFont);
+}
+a11yBtn.addEventListener('click', ()=>{
+  largeFont = !largeFont;
+  localStorage.setItem('lpg_a11y', largeFont ? '1' : '0');
+  applyA11y();
+});
+
+/* ===================== INIT ===================== */
+applyA11y();
+applyTranslations(currentLang);
+</script>
+</body>
+</html>
